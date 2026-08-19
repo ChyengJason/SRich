@@ -67,7 +67,7 @@ public class ParagraphEncoder {
 
         int lastStyle = 0;
         for (int i = start; i < paragraph.getWords().length(); i++) {
-            int wordStyle = wordStyles.get(i);
+            int wordStyle = i < wordStyles.size() ? wordStyles.get(i) : 0;
             checkWordStyle(wordStyle, lastStyle, content);
             String escapeWord = escape(paragraph.getWords(i, i + 1));
             content.append(escapeWord);
